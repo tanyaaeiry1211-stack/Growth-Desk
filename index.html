@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Desk – Student Growth Tracker</title>
+<meta name="description" content="Set goals, focus, build habits and watch your plant grow.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b2559">
+</head>
+<body>
+<header class="top">
+  <strong class="logo">Growth Desk</strong>
+  <nav aria-label="Sections">
+    <a href="#goals">Goals</a><a href="#focus">Focus</a><a href="#habit">Habit</a><a href="#marks">Marks</a><a href="#badges">Badges</a>
+  </nav>
+  <button id="themeBtn" class="ghost" aria-label="Toggle dark mode">Dark mode</button>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <h1>Study a little. Grow a lot.</h1>
+    <p>Every finished goal, focus minute and daily check-in feeds your plant. Everything saves in your browser.</p>
+    <div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="xpbar"><span id="xpfill"></span></div>
+    <p class="small"><span id="xpText">0 XP</span> · <span id="stageName">Seed</span></p>
+  </div>
+  <div id="plant" aria-label="Your growth plant"></div>
+</section>
+
+<p id="quote" class="quote"></p>
+
+<section class="stats">
+  <div><b id="sGoals">0</b><span>goals done</span></div>
+  <div><b id="sMins">0</b><span>focus minutes</span></div>
+  <div><b id="sStreak">0</b><span>day streak</span></div>
+</section>
+
+<section id="goals" class="card">
+  <h2>My goals</h2>
+  <form id="goalForm" class="row">
+    <input id="goalInput" placeholder="e.g. Finish English notes" required maxlength="80" aria-label="New goal">
+    <input type="date" id="goalDue" aria-label="Due date" style="flex:0 1 150px">
+    <select id="goalCat" aria-label="Category">
+      <option>Study</option><option>Skill</option><option>Health</option><option>Personal</option>
+    </select>
+    <button class="primary">Add goal</button>
+  </form>
+  <div class="filters" role="group" aria-label="Filter goals">
+    <button data-f="all" class="chip on">All</button>
+    <button data-f="open" class="chip">Open</button>
+    <button data-f="done" class="chip">Done</button>
+  </div>
+  <ul id="goalList"></ul>
+  <p id="goalEmpty" class="small">No goals yet. Add your first one above.</p>
+</section>
+
+<section id="focus" class="card">
+  <h2>Focus timer</h2>
+  <div class="timer">
+    <div id="time" aria-live="off">25:00</div>
+    <div class="row">
+      <button class="chip on" data-m="25">25 min</button>
+      <button class="chip" data-m="45">45 min</button>
+      <button class="chip" data-m="10">10 min break</button>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary">Start</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </div>
+  </div>
+  <h3>Last 7 days (minutes)</h3>
+  <canvas id="chart" width="600" height="200" role="img" aria-label="Bar chart of focus minutes for the last 7 days"></canvas>
+</section>
+
+<section id="habit" class="card">
+  <h2>Daily check-in</h2>
+  <p>Did you study or learn something today? Check in to keep your streak.</p>
+  <button id="checkBtn" class="primary">Check in for today</button>
+  <div id="week" class="week"></div>
+</section>
+
+<section id="marks" class="card">
+  <h2>Marks calculator</h2>
+  <div id="subjects"></div>
+  <div class="row">
+    <button id="addSub" class="ghost">Add subject</button>
+    <button id="calcBtn" class="primary">Calculate</button>
+  </div>
+  <p id="result" class="result" aria-live="polite"></p>
+</section>
+
+<section id="badges" class="card">
+  <h2>Badges</h2>
+  <div id="badgeGrid" class="badges"></div>
+</section>
+
+<section class="card">
+  <h2>Your data</h2>
+  <div class="row">
+    <button id="exportBtn" class="ghost">Download backup</button>
+    <button id="importBtn" class="ghost">Restore backup</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+    <button id="resetAll" class="danger">Erase everything</button>
+  </div>
+</section>
+</main>
+
+<footer>Shortcuts: N = new goal, D = dark mode · Built with HTML, CSS and JavaScript · Hosted on GitHub Pages</footer>
+<div id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+</body>
+</html>
